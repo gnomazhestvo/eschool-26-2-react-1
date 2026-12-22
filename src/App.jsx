@@ -1,4 +1,5 @@
 import './App.css';
+import BookOrder from './components/BookOrder';
 import Container from './components/Container';
 import Header from './components/Header';
 
@@ -7,6 +8,8 @@ function App() {
     <>
       <Header />
       <Container />
+      <hr></hr>
+      <BookOrder />
     </>
   );
 }

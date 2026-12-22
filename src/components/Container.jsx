@@ -23,6 +23,7 @@ function Container() {
     <section>
       <Greeting name={name} isNameChanged={isNameChanged} />
       <NameChangeButton onNameChange={handleChangeName} />
+      <hr></hr>
       <div className="cards">
         <Card
           title="20 000 лье под водой"
