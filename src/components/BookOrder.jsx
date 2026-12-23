@@ -2,6 +2,7 @@ import { useState } from "react";
 import OrderSummary from "./OrderSummary";
 import BookCard from "./BookCard";
 import DeliveryOptions from "./DeliveryOptions";
+import { PICKUP_POINTS } from "../data/points";
 
 const initialBooks = [
   { id: 1, title: 'Дюна', author: 'Фрэнк Герберт', price: 900, qty: 0, type: 'paper', cover: 'soft' },
@@ -16,10 +17,13 @@ const getBooksCount = (books) => {
   }
   return booksCount;
 };
-const getTotal = (books) => {
+const getTotal = (books, delivery) => {
   let total = 0;
   for (const book of books) {
     total += (book.price + (book.type === 'paper' && book.cover === 'hard' ? 200 : 0)) * book.qty;
+  }
+  if (delivery.giftWrap && delivery.method === 'courier') {
+    total += 100
   }
   return total;
 };
@@ -30,7 +34,12 @@ function BookOrder() {
     method: 'pickup',
     address: '',
     giftWrap: false,
+    point: PICKUP_POINTS[0]
   });
+  const [gift, setGift] = useState({
+    isGift: false,
+    giftNote: ''
+  })
 
   const handleBookChange = (id, patch) => {
     setBooks(
@@ -42,7 +51,7 @@ function BookOrder() {
     setDelivery({ ...delivery, ...patch });
   };
 
-  const total = getTotal(books);
+  const total = getTotal(books, delivery);
   const booksCount = getBooksCount(books);
 
   return (
@@ -60,7 +69,7 @@ function BookOrder() {
       </ul>
       <DeliveryOptions
         delivery={delivery}
-        onChange={handleDeliveryChange(patch)}
+        onChange={handleDeliveryChange}
       />
       <OrderSummary booksCount={booksCount} total={total} />
     </section>
