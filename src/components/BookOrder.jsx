@@ -3,6 +3,7 @@ import OrderSummary from "./OrderSummary";
 import BookCard from "./BookCard";
 import DeliveryOptions from "./DeliveryOptions";
 import { PICKUP_POINTS } from "../data/points";
+import GiftSection from "./GiftSection";
 
 const initialBooks = [
   { id: 1, title: 'Дюна', author: 'Фрэнк Герберт', price: 900, qty: 0, type: 'paper', cover: 'soft' },
@@ -39,7 +40,7 @@ function BookOrder() {
   const [gift, setGift] = useState({
     isGift: false,
     giftNote: ''
-  })
+  });
 
   const handleBookChange = (id, patch) => {
     setBooks(
@@ -49,6 +50,10 @@ function BookOrder() {
 
   const handleDeliveryChange = (patch) => {
     setDelivery({ ...delivery, ...patch });
+  };
+  
+  const handleGiftChange = (patch) => {
+    setGift({ ...gift, ...patch });
   };
 
   const total = getTotal(books, delivery);
@@ -71,6 +76,7 @@ function BookOrder() {
         delivery={delivery}
         onChange={handleDeliveryChange}
       />
+      <GiftSection isGift={gift.isGift} onChange={handleGiftChange} />
       <OrderSummary booksCount={booksCount} total={total} />
     </section>
   );
