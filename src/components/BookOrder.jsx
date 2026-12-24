@@ -28,6 +28,7 @@ const getBooksCount = (books) => {
   }
   return booksCount;
 };
+
 const getTotal = (books, delivery) => {
   let total = 0;
   for (const book of books) {
@@ -68,6 +69,7 @@ function BookOrder() {
     setGift(initialGift);
     setSent(false);
   };
+
   const total = getTotal(books, delivery);
   const booksCount = getBooksCount(books);
 

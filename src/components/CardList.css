@@ -1,0 +1,57 @@
+/* BASE */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid #dddddd;
+  background-color: #ffffff;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+/* COLORS */
+.card--blue {
+  background-color: #eef6ff;
+  border-color: #b6d4fe;
+}
+
+.card--green {
+  background-color: #eefbf3;
+  border-color: #badbcc;
+}
+
+.card--red {
+  background-color: #fdf2f2;
+  border-color: #f5c2c7;
+}
+
+.card--yellow {
+  background-color: #ffffaa;
+  border-color: #fefe3c;
+}
+
+.card--pink {
+  background-color: #ffaeff;
+  border-color: #ff8ffd;
+}
+
+/* CONTENT */
+.card__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.card__description {
+  margin: 0;
+  font-size: 14px;
+  color: #555555;
+}
+
+.card__content {
+  margin: 0;
+  font-size: 13px;
+  color: #777777;
+}
