@@ -34,7 +34,7 @@ const getTotal = (books, delivery) => {
     total += (book.price + (book.type === 'paper' && book.cover === 'hard' ? 200 : 0)) * book.qty;
   }
   if (delivery.giftWrap && delivery.method === 'courier') {
-    total += 100
+    total += 100;
   }
   return total;
 };
@@ -56,11 +56,12 @@ function BookOrder() {
     setDelivery({ ...delivery, ...patch });
     setSent(false);
   };
-  
+
   const handleGiftChange = (patch) => {
     setGift({ ...gift, ...patch });
     setSent(false);
   };
+
   const handleReset = () => {
     setBooks(initialBooks);
     setDelivery(initialDelivery);
@@ -102,7 +103,7 @@ function BookOrder() {
       </button>
       <button
         type="button"
-        onClick={() => handleReset()}
+        onClick={handleReset}
       >
         Сбросить
       </button>

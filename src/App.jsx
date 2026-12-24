@@ -8,7 +8,7 @@ function App() {
     <>
       <Header />
       <Container />
-      <hr></hr>
+      <hr />
       <BookOrder />
     </>
   );

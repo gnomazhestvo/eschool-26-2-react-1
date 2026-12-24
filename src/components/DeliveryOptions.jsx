@@ -12,7 +12,7 @@ function DeliveryOptions({ delivery, onChange }) {
           name='deliveryMethod'
           checked={method === 'pickup'}
           onChange={() => onChange({ method: 'pickup' })}
-        />Самовывоз
+        />{' '}Самовывоз
       </label>
       <label>
         <input
@@ -20,7 +20,7 @@ function DeliveryOptions({ delivery, onChange }) {
           name="deliveryMethod"
           checked={method === 'courier'}
           onChange={() => onChange({ method: 'courier' })}
-        />Курьер
+        />{' '}Курьер
       </label>
       <hr></hr>
       {method === 'courier' && (
@@ -37,7 +37,7 @@ function DeliveryOptions({ delivery, onChange }) {
           <label>
             <input
               type="checkbox"
-              name="devlieryGiftWrap"
+              name="deliveryGiftWrap"
               checked={giftWrap}
               onChange={(e) => onChange({ giftWrap: e.target.checked })}
             />
