@@ -4,6 +4,7 @@ import CardsControlled from './components/CardsControlled';
 import CardsUncontrolled from './components/CardsUncontrolled';
 import Container from './components/Container';
 import Header from './components/Header';
+import Timer from './components/Timer';
 
 function App() {
   return (
@@ -16,6 +17,8 @@ function App() {
       <CardsControlled />
       <hr />
       <CardsUncontrolled />
+      <hr />
+      <Timer />
     </>
   );
 }
