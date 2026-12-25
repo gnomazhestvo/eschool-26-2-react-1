@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { CARDS } from "../data/cards";
 import CardList from "./CardList";
 
@@ -14,17 +14,28 @@ function CardsControlled() {
 
   const filteredCards = filterCards(CARDS, query);
 
-  return(
+  const inputRef = useRef(null);
+
+  return (
     <>
       <h3>Поиск по книгам</h3>
       <label>Поиск: {' '}
-      <input
-        type="text"
-        name="searchBooks"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
+        <input
+          ref={inputRef}
+          type="text"
+          name="searchBooksControlled"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
       </label>
+      {' '}
+      <button
+        type="button"
+        onClick={() => {
+          setQuery('');
+          inputRef.current.focus();
+        }}
+      >Очистить</button>
       {filteredCards.length === 0 ?
       <p>Ничего не найдено</p> : <CardList cards={filteredCards} />}
     </>

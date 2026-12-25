@@ -7,7 +7,8 @@
   border-radius: 8px;
   border: 1px solid #dddddd;
   background-color: #ffffff;
-  flex: 1 1 0;
+  flex: 1 1 calc(25% - 5px);
+  box-sizing: border-box;
   min-width: 0;
 }
 
