@@ -1,4 +1,4 @@
-import { PICKUP_POINTS } from "../data/points";
+import { PICKUP_POINTS } from '../data/points';
 
 function DeliveryOptions({ delivery, onChange }) {
   const { address, giftWrap, method, point } = delivery;

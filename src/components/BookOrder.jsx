@@ -1,9 +1,9 @@
-import { useState } from "react";
-import OrderSummary from "./OrderSummary";
-import BookCard from "./BookCard";
-import DeliveryOptions from "./DeliveryOptions";
-import { PICKUP_POINTS } from "../data/points";
-import GiftSection from "./GiftSection";
+import { useState } from 'react';
+import OrderSummary from './OrderSummary';
+import BookCard from './BookCard';
+import DeliveryOptions from './DeliveryOptions';
+import { PICKUP_POINTS } from '../data/points';
+import GiftSection from './GiftSection';
 
 const initialBooks = [
   { id: 1, title: 'Дюна', author: 'Фрэнк Герберт', price: 900, qty: 0, type: 'paper', cover: 'soft' },

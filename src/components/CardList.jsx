@@ -1,8 +1,8 @@
-import Card from "./Card";
-import "./CardList.css";
+import Card from './Card';
+import './CardList.css';
 
 function CardList({ cards }) {
-  return(
+  return (
     <div className="cards">
       {cards.map((card) => (
           <Card

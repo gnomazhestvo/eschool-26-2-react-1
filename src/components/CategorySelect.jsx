@@ -8,20 +8,18 @@ const CATEGORIES = [
 ];
 
 function CategorySelect({ value, onChange }) {
-  return(
-    <>
-      <label>Категория: {' '}
-        <select
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-        >
-          <option value={''}>случайная</option>
-          {CATEGORIES.map(({type, name}) => (
-            <option key={type} value={type}>{name}</option>
-          ))}
-        </select>
-      </label>
-    </>
+  return (
+    <label>Категория: {' '}
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+      >
+        <option value="">случайная</option>
+        {CATEGORIES.map(({type, name}) => (
+          <option key={type} value={type}>{name}</option>
+        ))}
+      </select>
+    </label>
   );
 }
 

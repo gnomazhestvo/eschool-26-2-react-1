@@ -1,8 +1,8 @@
 function QuoteCard({ quote }) {
-  return(
+  return (
     <>
-      <p>{quote.author}</p>
       <p>{quote.quote}</p>
+      <p>{quote.author}</p>
     </>
   );
 }

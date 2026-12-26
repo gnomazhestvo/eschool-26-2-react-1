@@ -1,6 +1,6 @@
-import { useState, useRef } from "react";
-import { CARDS } from "../data/cards";
-import CardList from "./CardList";
+import { useState, useRef } from 'react';
+import { CARDS } from '../data/cards';
+import CardList from './CardList';
 
 const filterCards = (cards, queryWord) => {
   return cards.filter(

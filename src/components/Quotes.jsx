@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-import QuoteCard from "./QuoteCard";
-import CategorySelect from "./CategorySelect";
+import { useEffect, useState } from 'react';
+import QuoteCard from './QuoteCard';
+import CategorySelect from './CategorySelect';
 
 function Quotes() {
   const [quote, setQuote] = useState(null);
@@ -12,11 +12,11 @@ function Quotes() {
     const controller = new AbortController();
     let url;
     if (requestId === 0) {
-      url = '/api/quoteoftheday'
+      url = '/api/quoteoftheday';
     } else if (category === '') {
-      url = '/api/randomquotes'
+      url = '/api/randomquotes';
     } else {
-      url = `/api/randomquotes?categories=${category}`
+      url = `/api/randomquotes?categories=${category}`;
     }
     const load = async () => {
       try {
@@ -54,7 +54,7 @@ function Quotes() {
     setStatus('loading');
   };
 
-  return(
+  return (
     <>
       <h3>Цитата</h3>
       <CategorySelect value={category} onChange={handleCategoryChange} />
@@ -64,10 +64,10 @@ function Quotes() {
           <button type="button" onClick={handleRetryQuoteClick}>Повторить</button>
         </>
       )}
-      { status === 'loading' && (
+      {status === 'loading' && (
         <p>Загрузка...</p>
       )}
-      { status === 'ready' && (
+      {status === 'ready' && (
           <QuoteCard quote={quote} />
       )}
       <button type="button" onClick={handleRandomQuoteClick}>
